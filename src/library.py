@@ -231,7 +231,11 @@ class Library:
 
 def import_batch(files, lib, temporary, session_only=False):
     """Each file succeeds independently. Same bytes under a new name are a duplicate."""
-    known = {m["sha256"] for m in catalog().values()} | set(lib.entries())
+    # Session uploads must never read or write the shared SQLite library.
+    session_only = session_only or not callable(getattr(lib, "save", None))
+    known = {m["sha256"] for m in catalog().values()}
+    if not session_only:
+        known.update(lib.entries())
     results = []
     for name, raw in files:
         key = hashlib.sha256(raw).hexdigest()

@@ -1,5 +1,5 @@
 """PolicyGuide • local-first Streamlit workspace."""
-
+import os
 import hashlib
 from src.library import Library, import_batch, FIELDS, UNKNOWN
 import streamlit as st
@@ -82,7 +82,17 @@ with st.sidebar:
         "Independent study project. Check your policy schedule and endorsements with the insurer. No claim decisions or medical advice."
     )
 
-library = Library()
+class SessionLibrary:
+    """import_batch checks persisted entries even for session-only uploads."""
+
+    @staticmethod
+    def entries():
+        return {}
+
+
+# Only a trusted local installation should opt in to the shared SQLite store.
+local_mode = os.getenv("POLICYGUIDE_LOCAL", "0") == "1"
+library = Library() if local_mode else SessionLibrary()
 saved = library.entries()
 for key in set(saved).intersection(ss.temporary):
     del ss.temporary[key]
@@ -115,12 +125,19 @@ if mode == "Library":
             accept_multiple_files=True,
             key=f"upload{ss.upload_seq}",
         )
-        private = st.checkbox(
-            "Session only · forget these files on restart", value=False
-        )
-        st.caption(
-            "15 MB per file. Use searchable PDFs. Saved documents and indexes are stored unencrypted on this computer. Only import files you trust."
-        )
+        if local_mode:
+            private = st.checkbox(
+                "Session only · forget these files on restart", value=False
+            )
+            st.caption(
+                "15 MB per file. Use searchable PDFs. Saved documents and indexes are stored unencrypted on this computer. Only import files you trust."
+            )
+        else:
+            private = True
+            st.caption(
+                "15 MB per file. Use searchable PDFs. Uploads are available only "
+                "in this session and may disappear on refresh. Use public documents only."
+            )
         if st.button("Index selected files", type="primary", disabled=not up):
             report = []
             bar = st.progress(0)
@@ -224,7 +241,7 @@ if mode == "Library":
                         ss.report = []
                         reset()
                         st.rerun()
-            elif right.button("Keep on this computer", key="save" + k):
+            elif local_mode and right.button("Keep on this computer", key="save" + k):
                 library.save(*ss.temporary.pop(k))
                 reset()
                 st.rerun()
