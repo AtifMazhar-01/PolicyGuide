@@ -1,0 +1,45 @@
+python -m venv venv
+
+Windows CMD:
+venv\Scripts\activate
+
+Windows PowerShell:
+.\venv\Scripts\Activate.ps1
+
+
+pip install -r requirements.txt
+
+
+streamlit run app.py
+
+
+## Currently the limit is 15 MB per file, because I configured it that way to avoid excessive memory consumption during document processing.
+
+You can increase it easily.
+Step 1. Open .streamlit/config.toml
+Change:
+maxUploadSize = 15
+
+To:
+maxUploadSize = 100
+
+Step 2. Open src/library.py
+Find:
+if not raw or len(raw) > 15 * 1024 * 1024:
+
+Replace with:
+if not raw or len(raw) > 100 * 1024 * 1024:
+
+Also update the associated error message to mention 100 MB.
+Step 3. Open app.py
+Find the text:
+"15 MB per file."
+
+Change it to:
+"100 MB per file."
+
+Only change that part of the displayed message.
+Step 4. Restart Streamlit
+Ctrl + C
+
+streamlit run app.py

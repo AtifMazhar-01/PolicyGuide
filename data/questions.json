@@ -1,0 +1,52 @@
+[
+  {
+    "policy": "OptimaSecure",
+    "page": 37,
+    "question": "How long is the free look period?"
+  },
+  {
+    "policy": "OptimaSecure",
+    "page": 30,
+    "question": "What is the waiting period for pre-existing diseases?"
+  },
+  {
+    "policy": "OptimaRestore",
+    "page": 28,
+    "question": "How long is the free look period?"
+  },
+  {
+    "policy": "OptimaRestore",
+    "page": 21,
+    "question": "What is the waiting period for pre-existing diseases?"
+  },
+  {
+    "policy": "EasyHealth",
+    "page": 31,
+    "question": "How long is the free look period?"
+  },
+  {
+    "policy": "EasyHealth",
+    "page": 24,
+    "question": "What is the waiting period for pre-existing diseases?"
+  },
+  {
+    "policy": "ArogyaSanjeevani",
+    "page": 15,
+    "question": "How long is the free look period?"
+  },
+  {
+    "policy": "ArogyaSanjeevani",
+    "page": 9,
+    "question": "What is the waiting period for pre-existing diseases?"
+  },
+  {
+    "policy": "CriticalIllness",
+    "page": 26,
+    "question": "How long is the free look period?"
+  },
+  {
+    "policy": "ArogyaSanjeevani",
+    "page": 21,
+    "question": "What are the limits on cataract treatment?"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "OptimaSecure": {
+    "name": "my:Optima Secure",
+    "uin": "HDFHLIP26058V082526",
+    "kind": "Policy wording",
+    "insurer": "HDFC ERGO",
+    "filename": "OptimaSecure.pdf",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+    "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1"
+  },
+  "OptimaRestore": {
+    "name": "Optima Restore",
+    "uin": "HDFHLIP26055V102526",
+    "kind": "Policy wording",
+    "insurer": "HDFC ERGO",
+    "filename": "OptimaRestore.pdf",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_OptimaRestore-811520192624.pdf",
+    "sha256": "0058f205f552a171befda30071681626d19b4f8f116baa986d6318b3dae66907"
+  },
+  "EasyHealth": {
+    "name": "Easy Health",
+    "uin": "HDFHLIP26054V102526",
+    "kind": "Policy wording",
+    "insurer": "HDFC ERGO",
+    "filename": "EasyHealth.pdf",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_EasyHealth-114935539788.pdf",
+    "sha256": "8bc1e390905fb2bb29723b0b04f81af8eda98fe35e392be2433fdcae2ecf4760"
+  },
+  "ArogyaSanjeevani": {
+    "name": "Arogya Sanjeevani",
+    "uin": "HDFHLIP20175V011920",
+    "kind": "Retail policy wording",
+    "insurer": "HDFC ERGO",
+    "filename": "ArogyaSanjeevani.pdf",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/arogya-sanjeevani-policy-retail-pw-570443039657.pdf",
+    "sha256": "317a5d6e8ce1e72117132779462ec6276b7fd06758767b92a56d5da74b8b0d25"
+  },
+  "CriticalIllness": {
+    "name": "my:health Critical Illness",
+    "uin": "HDFHLIA22141V032122",
+    "kind": "Endorsement \u00b7 read with base policy",
+    "insurer": "HDFC ERGO",
+    "filename": "CriticalIllness.pdf",
+    "url": "https://customer-portal-assets.hdfcergo.com/documents/myhealth-critical-illness---pww(1)-697687100623.pdf",
+    "sha256": "9a58cbf56e33117225ce21f69311e25584d2a72d176c6d1cacf4418522867450"
+  }
+}
